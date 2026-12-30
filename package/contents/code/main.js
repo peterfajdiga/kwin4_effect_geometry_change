@@ -138,7 +138,9 @@ class GeometryChangeEffect {
     }
 
     onWindowStartUserMovedResized(window) {
-        this.userResizing = true;
+        if (window.resize) {
+            this.userResizing = true;
+        }
     }
 
     onWindowFinishUserMovedResized(window) {
