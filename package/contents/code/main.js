@@ -138,7 +138,8 @@ class GeometryChangeEffect {
     }
 
     onWindowStartUserMovedResized(window) {
-        this.userResizing = true;
+        // Only a resize needs the other windows to follow the pointer directly.
+        this.userResizing = window.resize;
     }
 
     onWindowFinishUserMovedResized(window) {
